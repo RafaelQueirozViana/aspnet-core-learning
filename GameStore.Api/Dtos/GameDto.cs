@@ -3,5 +3,5 @@ public record GameDto(
     string Name,
     string Genre,
     decimal Price,
-    DateOnly releaseDate
-    );
+    DateOnly ReleaseDate
+);
