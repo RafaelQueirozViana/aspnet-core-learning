@@ -1,4 +1,4 @@
-public record GameDto(
+public record GameResponseDto(
     int Id,
     string Name,
     string Genre,

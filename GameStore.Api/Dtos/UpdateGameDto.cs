@@ -1,4 +1,4 @@
-public record PostGameDto(
+public record UpdateGameDto(
     string Name,
     string Genre,
     decimal Price,
