@@ -1,0 +1,37 @@
+@RestfulApi_HostAddress = http://localhost:5053
+
+GET http://localhost:5053/shirts
+
+###
+GET http://localhost:5053/shirts/2
+
+### 
+GET {{RestfulApi_HostAddress}}/shirts
+Accept: application/json
+
+###
+
+GET {{RestfulApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{RestfulApi_HostAddress}}/shirts
+Content-Type: application/json
+
+{
+  "name": "Nike shirt",
+  "price": 150
+}
+
+###
+
+PUT {{RestfulApi_HostAddress}}/shirts/7
+Content-Type: application/json
+
+{
+  "name": "Nike update",
+  "price": 150
+}
+
+###
