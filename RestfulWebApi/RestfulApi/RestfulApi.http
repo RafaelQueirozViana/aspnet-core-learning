@@ -7,7 +7,7 @@ Accept: application/json
 
 ###
 
-GET {{RestfulApi_HostAddress}}/api/shirts/1
+GET {{RestfulApi_HostAddress}}/api/shirts/3?category=eletronic
 Accept: application/json
 
 ###
@@ -15,8 +15,11 @@ POST {{RestfulApi_HostAddress}}/api/shirts
 Content-Type: application/json
 
 {
-  "name": "Nike shirt",
-  "price": 150
+  "brand": "Nike",
+  "color": "Black",
+  "size": 42,
+  "gender": "Unisex",
+  "price": 79.90
 }
 
 ###

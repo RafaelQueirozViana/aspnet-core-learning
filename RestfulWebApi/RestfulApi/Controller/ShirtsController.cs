@@ -11,18 +11,16 @@ public class ShirtsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public string GetShirtById(int id)
+    public string GetShirtById(int id, string? category)
     {
-        return $"Reading shirt: {id}";
+        return $"Reading shirt: {id}, category: {category}";
     }
 
     [HttpPost]
-    public string CreateShirt(ShirtRequest shirtRequest)
+    public string CreateShirt(ShirtRequestDto shirtRequest)
     {
         return $"Created the shirt {shirtRequest}";
     }
-
-    
 
     [HttpPut("{id}")]
     public string UpdateShirt(int id, ShirtUpdate shirtUpdate)
