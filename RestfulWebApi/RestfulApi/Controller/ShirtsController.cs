@@ -23,7 +23,7 @@ public class ShirtsController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public string UpdateShirt(int id, ShirtUpdate shirtUpdate)
+    public string UpdateShirt(int id, ShirtUpdateDto shirtUpdate)
     {
         return $"Updated the shirt: {id}";
     }
