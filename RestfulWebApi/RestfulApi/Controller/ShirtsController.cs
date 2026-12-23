@@ -1,0 +1,40 @@
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/[controller]")]
+public class ShirtsController : ControllerBase
+{
+    [HttpGet]
+    public string GetShirts()
+    {
+        return "Reading all the shirts";
+    }
+
+    [HttpGet("{id}")]
+    public string GetShirtById(int id)
+    {
+        return $"Reading shirt: {id}";
+    }
+
+    [HttpPost]
+    public string CreateShirt(ShirtRequest shirtRequest)
+    {
+        return $"Created the shirt {shirtRequest}";
+    }
+
+    
+
+    [HttpPut("{id}")]
+    public string UpdateShirt(int id, ShirtUpdate shirtUpdate)
+    {
+        return $"Updated the shirt: {id}";
+    }
+
+    [HttpDelete("{id}")]
+    public string DeleteShirt(int id)
+    {
+        return $"Deleted shirt {id}";
+    }
+
+    
+}

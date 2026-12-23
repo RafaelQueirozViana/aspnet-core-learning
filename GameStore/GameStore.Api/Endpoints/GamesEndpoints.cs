@@ -42,7 +42,7 @@ public static class GamesEndpoints
                 return Results.NotFound();
             }
 
-            GameResponseDto gameToUpdate = new GameResponseDto(gamesList.Count + 1,updateGame.Name, updateGame.Genre, updateGame.Price, updateGame.ReleaseDate );
+            GameResponseDto gameToUpdate = new GameResponseDto(id,updateGame.Name, updateGame.Genre, updateGame.Price, updateGame.ReleaseDate );
             gamesList[index] = gameToUpdate;
 
             return Results.NoContent();

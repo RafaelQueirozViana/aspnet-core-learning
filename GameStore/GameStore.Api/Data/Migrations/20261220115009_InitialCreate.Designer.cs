@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GameStore.Api.Data.Migrations
 {
     [DbContext(typeof(GameStoreContext))]
-    [Migration("20261219144513_InitialCreate")]
+    [Migration("20261220115009_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

@@ -1,22 +1,17 @@
 @RestfulApi_HostAddress = http://localhost:5053
 
-GET http://localhost:5053/shirts
-
-###
-GET http://localhost:5053/shirts/2
 
 ### 
-GET {{RestfulApi_HostAddress}}/shirts
+GET {{RestfulApi_HostAddress}}/api/shirts
 Accept: application/json
 
 ###
 
-GET {{RestfulApi_HostAddress}}/weatherforecast/
+GET {{RestfulApi_HostAddress}}/api/shirts/1
 Accept: application/json
 
 ###
-
-POST {{RestfulApi_HostAddress}}/shirts
+POST {{RestfulApi_HostAddress}}/api/shirts
 Content-Type: application/json
 
 {
@@ -26,7 +21,7 @@ Content-Type: application/json
 
 ###
 
-PUT {{RestfulApi_HostAddress}}/shirts/7
+PUT {{RestfulApi_HostAddress}}/api/shirts/1
 Content-Type: application/json
 
 {
@@ -35,3 +30,6 @@ Content-Type: application/json
 }
 
 ###
+
+DELETE {{RestfulApi_HostAddress}}/api/shirts/1 
+Content-Type: application/json
