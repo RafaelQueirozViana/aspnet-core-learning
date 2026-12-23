@@ -7,7 +7,7 @@ Accept: application/json
 
 ###
 
-GET {{RestfulApi_HostAddress}}/api/shirts/3?category=eletronic
+GET {{RestfulApi_HostAddress}}/api/shirts/1
 Accept: application/json
 
 ###
@@ -15,7 +15,7 @@ POST {{RestfulApi_HostAddress}}/api/shirts
 Content-Type: application/json
 
 {
-  "brand": "Nike",
+  "brand": "Nike Jordan",
   "color": "Black",
   "size": 42,
   "gender": "Unisex",
@@ -28,11 +28,14 @@ PUT {{RestfulApi_HostAddress}}/api/shirts/1
 Content-Type: application/json
 
 {
-  "name": "Nike update",
-  "price": 150
+  "brand": "Abidas Jordan",
+  "color": "Black",
+  "size": 42,
+  "gender": "Unisex",
+  "price": 79.90
 }
 
 ###
 
-DELETE {{RestfulApi_HostAddress}}/api/shirts/1 
+DELETE {{RestfulApi_HostAddress}}/api/shirts/1
 Content-Type: application/json

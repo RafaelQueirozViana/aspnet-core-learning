@@ -12,7 +12,7 @@ public record ShirtRequestDto
    public int Size {get; init;}
 
    [Required]
-   public string Genre {get; init;} = string.Empty;
+   public string Gender {get; init;} = string.Empty;
 
    [Range(0.01, 1000)]
    public decimal Price {get; init;}
