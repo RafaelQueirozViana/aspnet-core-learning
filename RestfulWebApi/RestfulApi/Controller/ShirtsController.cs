@@ -10,22 +10,23 @@ public class ShirtsController : ControllerBase
     [HttpGet]
     public IActionResult GetShirts()
     {
-        return Ok();
+        return Ok(ShirtsRepository.GetShirts());
     }
 
     [HttpGet("{id}")]
     [ValidateShirtId]
     public IActionResult GetShirtById(int id)
     {
-        return Ok(ShirtsRepository.GetShirtById(id)); 
+        return Ok(ShirtsRepository.GetShirtById(id));
 
     }
 
     [HttpPost]
+    [ValidateShirtEmpty]
     public IActionResult PostShirt(ShirtRequestDto shirtRequest)
     {
-       
-
+        if(shirtRequest == null) return BadRequest();
+        
         ShirtResponseDto shirtToAdd = new ShirtResponseDto(
            1,
            shirtRequest.Brand,
@@ -34,7 +35,8 @@ public class ShirtsController : ControllerBase
            shirtRequest.Gender,
            shirtRequest.Price);
 
- 
+        ShirtsRepository.AddShirt(shirtToAdd);
+
         return CreatedAtAction(nameof(GetShirtById), new { id = shirtToAdd.ShirtId }, shirtToAdd);
     }
 
@@ -42,9 +44,9 @@ public class ShirtsController : ControllerBase
     [ValidateShirtId]
     public IActionResult UpdateShirt(int id, ShirtUpdateDto shirtUpdate)
     {
-        int index = ShirtsRepository.FindIndex(id);  
         ShirtResponseDto shirtToUpdate = new ShirtResponseDto(id, shirtUpdate.Brand, shirtUpdate.Color, shirtUpdate.Size, shirtUpdate.Gender, shirtUpdate.Price);
        
+        ShirtsRepository.UpdateShirt(shirtToUpdate);
 
         return NoContent();
     }
@@ -53,7 +55,7 @@ public class ShirtsController : ControllerBase
     [ValidateShirtId]
     public IActionResult DeleteShirt(int id)
     {
-        int index = ShirtsRepository.FindIndex(id);
+        ShirtsRepository.DeleteShirt(id);
         return NoContent();
     }
 }
