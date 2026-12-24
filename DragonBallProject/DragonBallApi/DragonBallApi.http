@@ -1,0 +1,11 @@
+@DragonBallApi_HostAddress = http://localhost:5098
+
+GET {{DragonBallApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{DragonBallApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
