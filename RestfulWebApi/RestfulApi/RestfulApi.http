@@ -7,7 +7,7 @@ Accept: application/json
 
 ###
 
-GET {{RestfulApi_HostAddress}}/api/shirts/1
+GET {{RestfulApi_HostAddress}}/api/shirts/-1
 Accept: application/json
 
 ###

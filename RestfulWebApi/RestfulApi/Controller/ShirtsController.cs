@@ -1,72 +1,61 @@
 using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.Mvc;
+using RestfulApi.Filters;
 
 [ApiController]
 [Route("api/[controller]")]
 public class ShirtsController : ControllerBase
 {
-    private static List<ShirtResponseDto> ShirtsList = [
-    new(1, "Nike", "Black", 40, "Male", 29.99m),
-    new(2, "Adidas", "White", 38, "Female", 34.50m),
-    new(3, "Zara", "Navy Blue", 42, "Male", 49.90m)];
 
     [HttpGet]
     public IActionResult GetShirts()
     {
-        return Ok(ShirtsList);
+        return Ok();
     }
 
     [HttpGet("{id}")]
+    [ValidateShirtId]
     public IActionResult GetShirtById(int id)
     {
-        ShirtResponseDto? shirtMatch = ShirtsList.Find(shirt => shirt.ShirtId == id);
-        return shirtMatch == null ? NotFound() : Ok(shirtMatch);
+        return Ok(ShirtsRepository.GetShirtById(id)); 
+
     }
 
     [HttpPost]
     public IActionResult PostShirt(ShirtRequestDto shirtRequest)
     {
-        int nextId = ShirtsList.Any() ? ShirtsList.Max(s => s.ShirtId) + 1 : 1;
+       
 
         ShirtResponseDto shirtToAdd = new ShirtResponseDto(
-           nextId,
+           1,
            shirtRequest.Brand,
            shirtRequest.Color,
            shirtRequest.Size,
            shirtRequest.Gender,
            shirtRequest.Price);
 
-        ShirtsList.Add(shirtToAdd);
+ 
         return CreatedAtAction(nameof(GetShirtById), new { id = shirtToAdd.ShirtId }, shirtToAdd);
     }
 
     [HttpPut("{id}")]
+    [ValidateShirtId]
     public IActionResult UpdateShirt(int id, ShirtUpdateDto shirtUpdate)
     {
-        int index = ShirtsList.FindIndex(shirt => shirt.ShirtId == id);
-        if (index == -1) return NotFound();
-
+        int index = ShirtsRepository.FindIndex(id);  
         ShirtResponseDto shirtToUpdate = new ShirtResponseDto(id, shirtUpdate.Brand, shirtUpdate.Color, shirtUpdate.Size, shirtUpdate.Gender, shirtUpdate.Price);
-        ShirtsList[index] = shirtToUpdate;
+       
 
         return NoContent();
     }
 
     [HttpDelete("{id}")]
+    [ValidateShirtId]
     public IActionResult DeleteShirt(int id)
     {
-        int index = ShirtsList.FindIndex(shirt => shirt.ShirtId == id);
-        if (index == -1) return NotFound();
-
-        ShirtsList.RemoveAt(index);
-
+        int index = ShirtsRepository.FindIndex(id);
         return NoContent();
     }
-
-
-
-
-
 }
 
 

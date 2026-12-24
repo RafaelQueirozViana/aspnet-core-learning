@@ -16,5 +16,5 @@ public record ShirtRequestDto
 
    [Range(0.01, 1000)]
    public decimal Price {get; init;}
-
-}
+   
+   }
