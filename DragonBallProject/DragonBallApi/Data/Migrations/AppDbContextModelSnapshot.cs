@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace DragonBallApi.Migrations;
+namespace DragonBallApi.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
 partial class AppDbContextModelSnapshot : ModelSnapshot
@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261225184821_InitialCreate";
+    public override string LastMigrationId => "20261226020359_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -34,10 +34,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(id);
 
+                b.Property<double>("Health")
+                    .HasColumnType("double");
+
                 b.Property<string>("Name")
                     .HasColumnType("longtext");
 
-                b.Property<string>("Type")
+                b.Property<string>("Power")
                     .HasColumnType("longtext");
 
                 b.HasKey("Id");

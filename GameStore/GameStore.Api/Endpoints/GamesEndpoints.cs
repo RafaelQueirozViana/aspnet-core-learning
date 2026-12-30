@@ -1,4 +1,6 @@
+using GameStore.Api.Dtos;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
 
 public static class GamesEndpoints
 {
@@ -14,23 +16,56 @@ public static class GamesEndpoints
         var group = app.MapGroup("/games");
 
         // GET
-        group.MapGet("/", () => gamesList);
+        group.MapGet("/",async (GameStoreContext dbContext) => await dbContext.Games.Include(game => game.Genre).Select(game => new GameResponseDto(
+            game.Id,
+            game.Name,
+            game.Genre.Name,
+            game.Price,
+            game.ReleaseDate
+        )).ToListAsync());
 
         // GET {id}
-        group.MapGet("/{id}", (int id) =>
+        group.MapGet("/{id}", async (int id, GameStoreContext dbContext) =>
         {
-           GameResponseDto? foundGame = gamesList.Find(game => game.Id == id);
+            var filteredGame = await dbContext.Games.FindAsync(id);
 
-           return foundGame == null ? Results.NotFound() : Results.Ok(foundGame);
+            return filteredGame == null ? Results.NotFound() : Results.Ok(new GameDetailsDto(
+                filteredGame.Id,
+                filteredGame.Name,
+                filteredGame.GenreId,
+                filteredGame.Price,
+                filteredGame.ReleaseDate
+            ));
+
+
         }).WithName(specificGetRoute);
 
         // POST
-        group.MapPost("/", (GameRequestDto gameRequest) =>
+        group.MapPost("/", (GameRequestDto gameRequest, GameStoreContext dbContext) =>
         {
-            GameResponseDto gameToAdd = new GameResponseDto(gamesList.Count + 1, gameRequest.Name, gameRequest.Genre, gameRequest.Price, gameRequest.ReleaseDate);
-            gamesList.Add(gameToAdd);
+            Game gameToAdd = new()
+            {
+            Name = gameRequest.Name,
+            GenreId = gameRequest.GenreId,
+            Price = gameRequest.Price,
+            ReleaseDate = gameRequest.ReleaseDate
+            };
 
-            return Results.CreatedAtRoute(specificGetRoute,new {id = gameToAdd.Id}, gameToAdd);
+            dbContext.Games.Add(gameToAdd);
+            dbContext.SaveChanges();
+
+            GameDetailsDto gameDetails = new GameDetailsDto(
+                gameToAdd.Id,
+                gameToAdd.Name,
+                gameToAdd.GenreId,
+                gameToAdd.Price,
+                gameToAdd.ReleaseDate
+            );
+
+            return Results.CreatedAtRoute(specificGetRoute, new {id = gameToAdd.Id}, gameDetails);
+          
+
+        
         });
 
         group.MapPut("/{id}", (int id, UpdateGameDto updateGame) =>
@@ -56,6 +91,26 @@ public static class GamesEndpoints
             gamesList.RemoveAt(index);
             return Results.NoContent();
         });
+
+        group.MapGet("/genres", (GameStoreContext appDatabase) =>
+        {
+            return appDatabase.Genres;
+        });
+
+        group.MapPost("/genres", async (GenreRequestDto genreRequest, GameStoreContext appDatabase) =>
+        {
+            Genre genreToAdd = new()
+            {
+                Name = genreRequest.Name
+            };
+
+            appDatabase.Genres.Add(genreToAdd);
+             await appDatabase.SaveChangesAsync();
+           return Results.Created();
+            
+        });
+
+
     }
 
 

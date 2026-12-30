@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace DragonBallApi.Migrations;
+namespace DragonBallApi.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261225184821_InitialCreate : Migration
+public partial class _20261226020359_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -22,8 +22,9 @@ public partial class _20261225184821_InitialCreate : Migration
                     .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 Name = table.Column<string>(type: "longtext", nullable: true)
                     .Annotation("MySql:CharSet", "utf8mb4"),
-                Type = table.Column<string>(type: "longtext", nullable: true)
-                    .Annotation("MySql:CharSet", "utf8mb4")
+                Power = table.Column<string>(type: "longtext", nullable: true)
+                    .Annotation("MySql:CharSet", "utf8mb4"),
+                Health = table.Column<double>(type: "double", nullable: false)
             },
             constraints: table =>
             {

@@ -2,20 +2,32 @@ GET http://localhost:5219/games
 
 ###
 
-GET http://localhost:5219/games/1
+GET http://localhost:5219/games/genres
+
+
+###
+
+GET http://localhost:5219/games/4
 
 ### 
+
+POST http://localhost:5219/games/genres
+Content-Type: application/json
+
+{
+  "name": "Action"
+}
+
 
 ### Create a new game
 POST http://localhost:5219/games/
 Content-Type: application/json
 
 {
-  "id": 23,
   "name": "Minecraft",
-  "genre": "Sandbox",
-  "price": 429.99,
-  "releaseDate": "2011-11-18"
+  "genreId": 1,
+  "price": 100,
+  "releaseDate": "2026-11-18"
 }
 
 ### Delete a game

@@ -8,11 +8,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace DragonBallApi.Migrations;
+namespace DragonBallApi.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261225184821_InitialCreate")]
-partial class _20261225184821_InitialCreate
+[Migration("20261226020359_InitialCreate")]
+partial class _20261226020359_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -32,10 +32,13 @@ partial class _20261225184821_InitialCreate
 
                 MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(id);
 
+                b.Property<double>("Health")
+                    .HasColumnType("double");
+
                 b.Property<string>("Name")
                     .HasColumnType("longtext");
 
-                b.Property<string>("Type")
+                b.Property<string>("Power")
                     .HasColumnType("longtext");
 
                 b.HasKey("Id");
