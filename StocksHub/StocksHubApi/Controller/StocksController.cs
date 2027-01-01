@@ -22,35 +22,36 @@ namespace StocksHubApi.Controller
         }
 
         [HttpGet]
-        public IActionResult GetStocks()
+        public async Task<IActionResult> GetStocks()
         {
-            var stocks = _dbContext.Stocks.ToList().Select(s => s.ConvertToDto());
-      
+            var stocks = await _dbContext.Stocks.ToListAsync();
+            var stockDto = stocks.Select(s => s.ConvertToDto());
+
             return Ok(stocks);
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetStockById(int id)
+        public async Task<IActionResult> GetStockById(int id)
         {
-            var stock = _dbContext.Stocks.Find(id);
+            var stock = await _dbContext.Stocks.FindAsync(id);
             return stock == null ? NotFound() : Ok(stock);
         }
 
         [HttpPost]
-        public IActionResult PostStock(CreateStockRequestDto stockRequest)
+        public async Task<IActionResult> PostStock(CreateStockRequestDto stockRequest)
         {
             var stockToAdd = stockRequest.ToStockModel();
-            _dbContext.Stocks.Add(stockToAdd);
-            _dbContext.SaveChanges();
-            return CreatedAtAction(nameof(GetStockById), new {id = stockToAdd.Id}, stockToAdd.ConvertToDto());
+            await _dbContext.Stocks.AddAsync(stockToAdd);
+            await _dbContext.SaveChangesAsync();
+            return CreatedAtAction(nameof(GetStockById), new { id = stockToAdd.Id }, stockToAdd.ConvertToDto());
         }
 
         [HttpPut("{id}")]
-        public IActionResult UpdateStock(int id, UpdateStockRequestDto updateStock)
+        public async Task<IActionResult> UpdateStock(int id, UpdateStockRequestDto updateStock)
         {
-            var stockModel = _dbContext.Stocks.Find(id);
+            var stockModel = await _dbContext.Stocks.FindAsync(id);
 
-            if(stockModel == null) return NotFound();
+            if (stockModel == null) return NotFound();
 
             stockModel.Symbol = updateStock.Symbol;
             stockModel.CompanyName = updateStock.CompanyName;
@@ -59,23 +60,23 @@ namespace StocksHubApi.Controller
             stockModel.Industry = updateStock.Industry;
             stockModel.MarketCap = updateStock.MarketCap;
 
-            _dbContext.SaveChanges();
+            await _dbContext.SaveChangesAsync();
             return Ok(stockModel.ConvertToDto());
         }
 
         [HttpDelete("{id}")]
-        public IActionResult DeleteStock(int id)
+        public async Task<IActionResult> DeleteStock(int id)
         {
             var stock = _dbContext.Stocks.Find(id);
 
-            if(stock == null) return NotFound();
+            if (stock == null) return NotFound();
             _dbContext.Stocks.Remove(stock);
-            _dbContext.SaveChanges();
+            await _dbContext.SaveChangesAsync();
 
             return NoContent();
 
 
         }
-        
+
     }
 }

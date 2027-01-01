@@ -25,18 +25,18 @@ Content-Type: application/json
 
 ###
 
-PUT {{StocksHubApi_HostAddress}}/api/stocks/4
+PUT {{StocksHubApi_HostAddress}}/api/stocks/7
 Content-Type: application/json
 
 {
   "symbol": "s",
   "companyName": "222",
   "purchase": 1.00,
-  "lastDividend": 1.00,
+  "lastDividend": 0.01,
   "industry": "INDUSTRY",
   "marketCap": 1000000
 }
 
 ###
-DELETE  {{StocksHubApi_HostAddress}}/api/stocks/5
+DELETE  {{StocksHubApi_HostAddress}}/api/stocks/6
 Accept: application/json
