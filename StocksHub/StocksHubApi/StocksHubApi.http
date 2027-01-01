@@ -1,11 +1,38 @@
 @StocksHubApi_HostAddress = http://localhost:5240
 
-GET {{StocksHubApi_HostAddress}}/openapi/v1.json
+
+GET {{StocksHubApi_HostAddress}}/api/stocks/
+Accept: application/json
+
+###
+GET {{StocksHubApi_HostAddress}}/api/stocks/3
 Accept: application/json
 
 ###
 
-GET {{StocksHubApi_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{StocksHubApi_HostAddress}}/api/stocks
+Content-Type: application/json
+
+{
+  "symbol": "SYMBOL",
+  "companyName": "COMPANY",
+  "purchase": 1,
+  "lastDividend": 1,
+  "industry": "INDUSTRY",
+  "marketCap": 0
+}
+
 
 ###
+
+PUT {{StocksHubApi_HostAddress}}/api/stocks/6
+Content-Type: application/json
+
+{
+  "symbol": "s",
+  "companyName": "222",
+  "purchase": 1.00,
+  "lastDividend": 1.00,
+  "industry": "INDUSTRY",
+  "marketCap": 1000000
+}
