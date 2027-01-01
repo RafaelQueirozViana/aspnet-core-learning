@@ -2,7 +2,7 @@
 
 
 GET {{StocksHubApi_HostAddress}}/api/stocks/
-Accept: application/json
+Accept: application/json 
 
 ###
 GET {{StocksHubApi_HostAddress}}/api/stocks/3
@@ -25,7 +25,7 @@ Content-Type: application/json
 
 ###
 
-PUT {{StocksHubApi_HostAddress}}/api/stocks/6
+PUT {{StocksHubApi_HostAddress}}/api/stocks/4
 Content-Type: application/json
 
 {
@@ -36,3 +36,7 @@ Content-Type: application/json
   "industry": "INDUSTRY",
   "marketCap": 1000000
 }
+
+###
+DELETE  {{StocksHubApi_HostAddress}}/api/stocks/5
+Accept: application/json

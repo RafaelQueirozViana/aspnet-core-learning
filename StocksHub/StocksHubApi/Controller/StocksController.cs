@@ -61,6 +61,19 @@ namespace StocksHubApi.Controller
 
             _dbContext.SaveChanges();
             return Ok(stockModel.ConvertToDto());
+        }
+
+        [HttpDelete("{id}")]
+        public IActionResult DeleteStock(int id)
+        {
+            var stock = _dbContext.Stocks.Find(id);
+
+            if(stock == null) return NotFound();
+            _dbContext.Stocks.Remove(stock);
+            _dbContext.SaveChanges();
+
+            return NoContent();
+
 
         }
         
