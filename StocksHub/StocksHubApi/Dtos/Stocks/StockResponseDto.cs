@@ -1,16 +1,4 @@
-using StocksHubApi.Models;
-
-namespace StocksHubApi.Dtos
+namespace StocksHubApi.Dtos.Stocks
 {
-    public record StockResponseDto(
-        int Id,
-        string Symbol,
-        string CompanyName,
-        decimal Purchase,
-        decimal LastDividend,
-        string Industry,
-        long MarketCap
-        //comment
-      
-    );
+    public record StockResponseDto(int Id, string Symbol, string CompanyName, decimal Purchase, decimal LastDividend, string Industry, long MarketCap);
 }

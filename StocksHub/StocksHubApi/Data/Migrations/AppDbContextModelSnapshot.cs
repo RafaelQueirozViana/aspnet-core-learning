@@ -8,15 +8,15 @@ using StocksHubApi.Data;
 
 #nullable disable
 
-namespace StocksHubApi.Migrations;
+namespace StocksHubApi.Data.Migrations;
 
-[DbContext(typeof(ApplicationDbContext))]
-partial class ApplicationDbContextModelSnapshot : ModelSnapshot
+[DbContext(typeof(AppDbContext))]
+partial class AppDbContextModelSnapshot : ModelSnapshot
 {
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261231182057_init";
+    public override string LastMigrationId => "20270102152127_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {

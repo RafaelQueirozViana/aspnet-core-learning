@@ -1,11 +1,13 @@
-
-using StocksHubApi.Dtos;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using StocksHubApi.Dtos.Stocks;
 using StocksHubApi.Models;
 
 namespace StocksHubApi.Mappers
 {
-    public static class StockToDtoMapper
+    public static class StockMappers
     {
         public static StockResponseDto ConvertToDto(this Stock stockModel)
         {
@@ -20,16 +22,16 @@ namespace StocksHubApi.Mappers
             );
         }
 
-        public static Stock ToStockModel(this CreateStockRequestDto stockDto)
+        public static Stock ConvertDoModel(this CreateStockRequestDto stockRequest) 
         {
             return new Stock()
             {
-                Symbol = stockDto.Symbol,
-                CompanyName = stockDto.CompanyName,
-                Purchase = stockDto.Purchase,
-                LastDividend = stockDto.LastDividend,
-                Industry = stockDto.Industry,
-                MarketCap = stockDto.MarketCap
+                Symbol = stockRequest.Symbol,
+                CompanyName = stockRequest.CompanyName,
+                Purchase = stockRequest.Purchase,
+                LastDividend = stockRequest.LastDividend,
+                Industry = stockRequest.Industry,
+                MarketCap = stockRequest.MarketCap,
             };
         }
     }

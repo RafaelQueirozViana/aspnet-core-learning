@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
+
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace StocksHubApi.Dtos.Stocks
 {
@@ -12,13 +9,13 @@ namespace StocksHubApi.Dtos.Stocks
         public string Symbol { get; set; } = string.Empty;
         [Required]
         public string CompanyName { get; set; } = string.Empty;
-        [Range(0.01, 2000)]
+        [Range(0.01, 10000)]
         public decimal Purchase { get; set; }
-        [Range(0.01, 2000)]
+        [Range(0.01, 10000)]
         public decimal LastDividend { get; set; }
         [Required]
         public string Industry { get; set; } = string.Empty;
-        [Required]
+        [Range(1, 3000000)]
         public long MarketCap { get; set; }
     }
 }

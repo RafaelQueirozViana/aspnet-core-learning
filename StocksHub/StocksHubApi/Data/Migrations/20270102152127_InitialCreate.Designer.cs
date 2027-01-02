@@ -9,11 +9,11 @@ using StocksHubApi.Data;
 
 #nullable disable
 
-namespace StocksHubApi.Migrations;
+namespace StocksHubApi.Data.Migrations;
 
-[DbContext(typeof(ApplicationDbContext))]
-[Migration("20261231182057_init")]
-partial class _20261231182057_init
+[DbContext(typeof(AppDbContext))]
+[Migration("20270102152127_InitialCreate")]
+partial class _20270102152127_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

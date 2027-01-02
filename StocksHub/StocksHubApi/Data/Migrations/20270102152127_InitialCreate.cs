@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace StocksHubApi.Migrations;
+namespace StocksHubApi.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261231182057_init : Migration
+public partial class _20270102152127_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
