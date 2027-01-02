@@ -1,10 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using StocksHubApi.Data;
+using StocksHubApi.Interfaces;
+using StocksHubApi.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddValidation();
+builder.Services.AddScoped<IStockRepository, StockRepository>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(option =>
 {

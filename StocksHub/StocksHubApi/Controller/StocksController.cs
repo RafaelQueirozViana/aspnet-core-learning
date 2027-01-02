@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using StocksHubApi.Data;
 using StocksHubApi.Dtos;
 using StocksHubApi.Dtos.Stocks;
+using StocksHubApi.Interfaces;
 using StocksHubApi.Mappers;
 
 namespace StocksHubApi.Controller
@@ -15,65 +16,56 @@ namespace StocksHubApi.Controller
     [Route("/api/[controller]")]
     public class StocksController : ControllerBase
     {
-        private ApplicationDbContext _dbContext;
-        public StocksController(ApplicationDbContext dbContext)
+        private IStockRepository _stockRepository;
+
+        public StocksController(IStockRepository stockRepository)
         {
-            _dbContext = dbContext;
+            _stockRepository = stockRepository;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetStocks()
         {
-            var stocks = await _dbContext.Stocks.ToListAsync();
-            var stockDto = stocks.Select(s => s.ConvertToDto());
-
-            return Ok(stocks);
+            var stocksList = await _stockRepository.GetAllAsync();
+            return Ok(stocksList);
         }
 
         [HttpGet("{id}")]
+
         public async Task<IActionResult> GetStockById(int id)
         {
-            var stock = await _dbContext.Stocks.FindAsync(id);
-            return stock == null ? NotFound() : Ok(stock);
+            var stock = await _stockRepository.GetByIdAsync(id);
+            if(stock == null) return NotFound();
+            return Ok(stock.ConvertToDto());
+            
         }
 
         [HttpPost]
         public async Task<IActionResult> PostStock(CreateStockRequestDto stockRequest)
         {
-            var stockToAdd = stockRequest.ToStockModel();
-            await _dbContext.Stocks.AddAsync(stockToAdd);
-            await _dbContext.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetStockById), new { id = stockToAdd.Id }, stockToAdd.ConvertToDto());
+            var stockModel = stockRequest.ToStockModel();
+            var createdStock = await _stockRepository.CreateSync(stockModel);
+            return CreatedAtAction(nameof(GetStockById), new {id = createdStock.Id}, createdStock.ConvertToDto());
         }
-
+        
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateStock(int id, UpdateStockRequestDto updateStock)
         {
-            var stockModel = await _dbContext.Stocks.FindAsync(id);
-
-            if (stockModel == null) return NotFound();
-
-            stockModel.Symbol = updateStock.Symbol;
-            stockModel.CompanyName = updateStock.CompanyName;
-            stockModel.Purchase = updateStock.Purchase;
-            stockModel.LastDividend = updateStock.LastDividend;
-            stockModel.Industry = updateStock.Industry;
-            stockModel.MarketCap = updateStock.MarketCap;
-
-            await _dbContext.SaveChangesAsync();
-            return Ok(stockModel.ConvertToDto());
+            var stock = await _stockRepository.UpdateAsync(id, updateStock);
+            if(stock == null) return NotFound();
+            return Ok(stock.ConvertToDto());
+        
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteStock(int id)
         {
-            var stock = _dbContext.Stocks.Find(id);
-
-            if (stock == null) return NotFound();
-            _dbContext.Stocks.Remove(stock);
-            await _dbContext.SaveChangesAsync();
+            var stock = await _stockRepository.DeleteAsync(id);
+            if(stock == null) return NotFound();
 
             return NoContent();
+       
+
 
 
         }
