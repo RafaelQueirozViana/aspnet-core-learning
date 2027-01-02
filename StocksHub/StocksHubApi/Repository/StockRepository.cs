@@ -33,7 +33,7 @@ namespace StocksHubApi.Repository
         }
 
        
-         public async Task<Stock> CreateSync(Stock stockModel)
+         public async Task<Stock> CreateAsync(Stock stockModel)
         {
            await _dbContext.Stocks.AddAsync(stockModel);
            await _dbContext.SaveChangesAsync();

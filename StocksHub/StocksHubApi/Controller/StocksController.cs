@@ -1,11 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using StocksHubApi.Data;
-using StocksHubApi.Dtos;
 using StocksHubApi.Dtos.Stocks;
 using StocksHubApi.Interfaces;
 using StocksHubApi.Mappers;
@@ -16,7 +9,7 @@ namespace StocksHubApi.Controller
     [Route("/api/[controller]")]
     public class StocksController : ControllerBase
     {
-        private IStockRepository _stockRepository;
+        private readonly IStockRepository _stockRepository;
 
         public StocksController(IStockRepository stockRepository)
         {
@@ -27,7 +20,8 @@ namespace StocksHubApi.Controller
         public async Task<IActionResult> GetStocks()
         {
             var stocksList = await _stockRepository.GetAllAsync();
-            return Ok(stocksList);
+            var stocksListDto = stocksList.Select(s => s.ConvertToDto());
+            return Ok(stocksListDto);
         }
 
         [HttpGet("{id}")]
@@ -44,7 +38,7 @@ namespace StocksHubApi.Controller
         public async Task<IActionResult> PostStock(CreateStockRequestDto stockRequest)
         {
             var stockModel = stockRequest.ToStockModel();
-            var createdStock = await _stockRepository.CreateSync(stockModel);
+            var createdStock = await _stockRepository.CreateAsync(stockModel);
             return CreatedAtAction(nameof(GetStockById), new {id = createdStock.Id}, createdStock.ConvertToDto());
         }
         
